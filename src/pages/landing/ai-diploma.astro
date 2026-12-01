@@ -78,7 +78,7 @@ const whatsappMessage = '您好，我想了解 AI 人工智能大专课程。';
 const whatsappHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 // Tally form for "了解更多" enquiries. Paste the form ID from tally.so/r/<ID> here.
 // While empty, the buttons fall back to opening an email.
-const tallyFormId = 'kblK0Z';
+const tallyFormId = 'VpJ8oN';
 const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：AI 人工智能大专')}`;
 ---
 
@@ -181,6 +181,14 @@ const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：AI �
               >
                 核心模块
                 <Icon name="tabler:arrow-down" class="w-5 h-5" />
+              </a>
+              <!-- Friendly cross-link to the English course page -->
+              <a
+                href="/landing/english-course/"
+                class="inline-flex items-center gap-2 rounded-full bg-wx-pill-yellow px-6 py-3 font-semibold text-wx-ink shadow hover:brightness-95 transition"
+              >
+                <Icon name="tabler:gift" class="w-5 h-5" />
+                免费赠送英语课程
               </a>
             </div>
           </div>
@@ -345,7 +353,7 @@ const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：AI �
         event.preventDefault();
         // GTM: tally_form_open_<course> / tally_form_submit_<course> (english, ai); no answers are pushed
         const formId = link.dataset.tally;
-        const course = { QoV0xl: 'english', kblK0Z: 'ai' }[formId] || formId;
+        const course = { QoV0xl: 'english', VpJ8oN: 'ai' }[formId] || formId;
         const track = (name) => {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: `${name}_${course}`, form_id: formId, course });
@@ -354,6 +362,7 @@ const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：AI �
           layout: 'modal',
           width: 700,
           autoClose: 3000,
+          emoji: { text: '👋', animation: 'wave' },
           hiddenFields: { originPage: location.pathname },
           onOpen: () => track('tally_form_open'),
           onSubmit: () => track('tally_form_submit'),
