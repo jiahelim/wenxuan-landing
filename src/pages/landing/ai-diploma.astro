@@ -345,7 +345,7 @@ const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：AI �
         event.preventDefault();
         // GTM: tally_form_open_<course> / tally_form_submit_<course> (english, ai); no answers are pushed
         const formId = link.dataset.tally;
-        const course = { '5XbDoo': 'english', kblK0Z: 'ai' }[formId] || formId;
+        const course = { QoV0xl: 'english', kblK0Z: 'ai' }[formId] || formId;
         const track = (name) => {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: `${name}_${course}`, form_id: formId, course });

@@ -103,7 +103,7 @@ const whatsapp = '6596461887';
 const whatsappMessage = '您好，我想了解英语口语课程。';
 const whatsappHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 // Tally form "英语口语课 咨询". While empty, the buttons fall back to opening an email.
-const tallyFormId = '5XbDoo';
+const tallyFormId = 'QoV0xl';
 const enquireHref = `mailto:${email}?subject=${encodeURIComponent('咨询：英语口语课')}`;
 const trialHref = `mailto:${email}?subject=${encodeURIComponent('预约免费试听：英语口语课')}`;
 ---
@@ -549,7 +549,7 @@ const trialHref = `mailto:${email}?subject=${encodeURIComponent('预约免费试
         event.preventDefault();
         // GTM: tally_form_open_<course> / tally_form_submit_<course> (english, ai); no answers are pushed
         const formId = link.dataset.tally;
-        const course = { '5XbDoo': 'english', kblK0Z: 'ai' }[formId] || formId;
+        const course = { QoV0xl: 'english', kblK0Z: 'ai' }[formId] || formId;
         const track = (name) => {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: `${name}_${course}`, form_id: formId, course });
@@ -558,6 +558,7 @@ const trialHref = `mailto:${email}?subject=${encodeURIComponent('预约免费试
           layout: 'modal',
           width: 700,
           autoClose: 3000,
+          emoji: { text: '👋', animation: 'wave' },
           hiddenFields: { originPage: location.pathname },
           onOpen: () => track('tally_form_open'),
           onSubmit: () => track('tally_form_submit'),
